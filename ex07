@@ -1,0 +1,43 @@
+import java.util.Scanner;
+
+public class Ex07Session03 {
+    static void main() {
+        Scanner sc = new Scanner(System.in);
+
+        final int LUCK_NUMBER = 72;
+        final int MAX_GUESSES = 5;
+
+        int guesesCount=0;
+        boolean isWin = false;
+        while(guesesCount < MAX_GUESSES){
+            System.out.printf("Bạn đoán số bao nhiêu: ", guesesCount + 1, MAX_GUESSES);
+            int guess = Integer.parseInt(sc.nextLine());
+            guesesCount++;
+            if(guess == LUCK_NUMBER){
+                isWin = true;
+                System.out.printf("""
+                        +=======================================================+
+                        |   CHÚC MỪNG! BẠN ĐÃ ĐOÁN ĐÚNG SỐ BÍ MẬT LÀ 72!        |
+                        |   Bạn đã chiến thắng chỉ sau %d lượt dự đoán!          |
+                        +=======================================================+
+                        """, guesesCount);
+            } else if (guess > LUCK_NUMBER) {
+                System.out.println(" -> Gợi ý: Số bí mật NHỎ HƠN số bạn đoán!");
+            }else {
+                System.out.println(" -> Gợi ý: Số bí mật LỚN HƠN số bạn đoán!");
+            }
+            if(guesesCount < MAX_GUESSES){
+                System.out.println("Bạn còn" + (MAX_GUESSES - guesesCount) + "lượt đoán");
+            }
+        }
+        if(!isWin){
+            System.out.printf("""
+                   +=======================================================+
+                   |                    BẠN ĐÃ THUA CUỘC!                  |
+                   |       Bạn đã sử dụng hết 5 lượt dự đoán.              |
+                   |       Số bí mật là: %d
+                   +=======================================================+
+                    """, LUCK_NUMBER);
+        }
+    }
+}
